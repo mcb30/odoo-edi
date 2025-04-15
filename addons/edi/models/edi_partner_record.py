@@ -58,7 +58,7 @@ class EdiPartnerRecord(models.Model):
         """Construct ``res.partner`` field value dictionary"""
         partner_vals = super().target_values(record_vals)
         partner_vals.update(
-            {"name": record_vals["full_name"], "title": record_vals.get("title_id")}
+            {"name": record_vals.get("full_name"), "title": record_vals.get("title_id")}
         )
         return partner_vals
 
